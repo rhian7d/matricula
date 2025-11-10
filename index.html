@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrícula Escolar - Colégio Estadual Duque de Caxias Cívico-Militar</title>
+    <meta name="description" content="Sistema de matrícula online do Colégio Estadual Duque de Caxias Cívico-Militar de Maringá PR">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e3a8a",
+                        secondary: "#1e40af",
+                        accent: "#3b82f6",
+                        light: "#dbeafe"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .font-small { font-size: 0.875rem; }
+        .font-medium { font-size: 1rem; }
+        .font-large { font-size: 1.125rem; }
+        .font-xlarge { font-size: 1.25rem; }
+        
+        .accessibility-active {
+            background-color: #1e40af;
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <!-- Accessibility Bar -->
+    <div class="bg-primary text-white py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <span class="text-sm">Acessibilidade:</span>
+            <div class="flex space-x-2">
+                <button id="font-small" class="px-3 py-1 bg-white text-primary rounded text-xs hover:bg-gray-100 transition-colors">
+                    A-
+                </button>
+                <button id="font-medium" class="px-3 py-1 bg-white text-primary rounded text-xs hover:bg-gray-100 transition-colors">
+                    A
+                </button>
+                <button id="font-large" class="px-3 py-1 bg-white text-primary rounded text-xs hover:bg-gray-100 transition-colors">
+                    A+
+                </button>
+                <button id="font-xlarge" class="px-3 py-1 bg-white text-primary rounded text-xs hover:bg-gray-100 transition-colors">
+                    A++
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left mb-4 md:mb-0">
+                    <h1 class="text-2xl font-bold text-primary">Colégio Estadual Duque de Caxias</h1>
+                    <p class="text-secondary font-semibold">Cívico-Militar - Maringá/PR</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="login-btn" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-secondary transition-colors font-medium">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Entrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-primary">Acesso ao Sistema</h2>
+                <button id="close-login" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">CPF</label>
+                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="000.000.000-00" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Senha</label>
+                    <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition-colors font-medium">
+                    Entrar
+                </button>
+                <div class="text-center">
+                    <a href="#" class="text-primary hover:text-secondary text-sm">Esqueci minha senha</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- About Section -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-primary mb-6">Sobre o Colégio</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-secondary mb-4">História e Missão</h3>
+                        <p class="text-gray-700 mb-4">
+                            O Colégio Estadual Duque de Caxias Cívico-Militar de Maringá/PR tem como missão proporcionar 
+                            educação de qualidade com foco na formação integral dos estudantes, combinando 
+                            excelência acadêmica com valores cívicos e disciplinares.
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            Fundado com o propósito de oferecer ensino público de referência, nosso colégio 
+                            integra a metodologia cívico-militar para desenvolver cidadãos conscientes, 
+                            responsáveis e preparados para os desafios do futuro.
+                        </p>
+                        <ul class="text-gray-700 space-y-2">
+                            <li><i class="fas fa-check text-accent mr-2"></i>Ensino Fundamental e Médio</li>
+                            <li><i class="fas fa-check text-accent mr-2"></i>Metodologia Cívico-Militar</li>
+                            <li><i class="fas fa-check text-accent mr-2"></i>Corpo Docente Qualificado</li>
+                            <li><i class="fas fa-check text-accent mr-2"></i>Infraestrutura Moderna</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img 
+                            src="https://picsum.photos/500/300?random=1" 
+                            alt="Fachada do Colégio Estadual Duque de Caxias Cívico-Militar" 
+                            class="w-full rounded-lg shadow-md"
+                            loading="lazy"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enrollment Form -->
+        <section id="enrollment-section" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-primary mb-6">Formulário de Matrícula</h2>
+                
+                <form id="enrollment-form" class="space-y-8">
+                    <!-- Student Information -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-xl font-semibold text-secondary mb-4">Dados do Aluno</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Data de Nascimento</label>
+                            <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">RG do Aluno</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="00.000.000-0" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">CPF do Aluno</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Guardian Information -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-xl font-semibold text-secondary mb-4">Dados do Responsável</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome do Responsável</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Parentesco</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                <option value="">Selecione</option>
+                                <option value="pai">Pai</option>
+                                <option value="mae">Mãe</option>
+                                <option value="responsavel">Responsável Legal</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">RG do Responsável</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="00.000.000-0" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">CPF do Responsável</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Document Upload Section -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-xl font-semibold text-secondary mb-4">Documentação</h3>
+                    
+                    <!-- School History Image -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Foto Histórica Escolar</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                            <input type="file" id="school-history" class="hidden" accept="image/*" required>
+                            <div id="school-history-preview" class="mb-4 hidden">
+                            <img src="" alt="Preview da foto histórica escolar" class="mx-auto max-w-xs rounded-lg">
+                            </div>
+                            <button type="button" onclick="document.getElementById('school-history').click()" class="bg-light text-primary px-4 py-2 rounded-lg hover:bg-blue-100 transition-colors">
+                            <i class="fas fa-camera mr-2"></i>
+                            Anexar Foto Histórica Escolar
+                            </button>
+                            <p class="text-sm text-gray-500 mt-2">Formatos aceitos: JPG, PNG (Máx. 5MB)</p>
+                        </div>
+                    </div>
+
+                    <!-- ID Documents -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Documentos de Identificação (RG e CPF)</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                            <input type="file" id="id-documents" class="hidden" accept="image/*" required>
+                            <div id="id-documents-preview" class="mb-4 hidden">
+                            <img src="" alt="Preview dos documentos de identificação" class="mx-auto max-w-xs rounded-lg">
+                            </div>
+                            <button type="button" onclick="document.getElementById('id-documents').click()" class="bg-light text-primary px-4 py-2 rounded-lg hover:bg-blue-100 transition-colors">
+                            <i class="fas fa-id-card mr-2"></i>
+                            Anexar RG e CPF
+                            </button>
+                            <p class="text-sm text-gray-500 mt-2">Formatos aceitos: JPG, PNG (Máx. 5MB)</p>
+                        </div>
+                    </div>
+
+                    <!-- Proof of Residence -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Comprovante de Residência</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                            <input type="file" id="residence-proof" class="hidden" accept="image/*" required>
+                            <div id="residence-proof-preview" class="mb-4 hidden">
+                            <img src="" alt="Preview do comprovante de residência" class="mx-auto max-w-xs rounded-lg">
+                            </div>
+                            <button type="button" onclick="document.getElementById('residence-proof').click()" class="bg-light text-primary px-4 py-2 rounded-lg hover:bg-blue-100 transition-colors">
+                            <i class="fas fa-home mr-2"></i>
+                            Anexar Comprovante de Residência
+                            </button>
+                            <p class="text-sm text-gray-500 mt-2">Formatos aceitos: JPG, PNG (Máx. 5MB)</p>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex justify-end">
+                        <button type="submit" id="submit-enrollment" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-secondary transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Finalizar Matrícula
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Welcome Message (shown when not logged in) -->
+        <section id="welcome-section" class="text-center py-12">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold text-primary mb-4">Bem-vindo ao Sistema de Matrícula</h2>
+                <p class="text-gray-700 text-lg mb-8">
+                    Faça login para acessar o formulário de matrícula e garantir a vaga do seu filho 
+                    no Colégio Estadual Duque de Caxias Cívico-Militar.
+                </p>
+                <button id="start-enrollment" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-secondary transition-colors font-medium">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Iniciar Processo de Matrícula
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contato</h3>
+                    <p class="mb-2"><i class="fas fa-phone mr-2"></i>(44) 3226-1234</p>
+                    <p class="mb-2"><i class="fas fa-envelope mr-2"></i>contato@colegioduquedecaxias.edu.br</p>
+                    <p><i class="fas fa-map-marker-alt mr-2"></i>Maringá, Paraná</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Horário de Atendimento</h3>
+                    <p class="mb-2">Segunda a Sexta: 7h30 às 18h</p>
+                    <p>Sábado: 8h às 12h</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Redes Sociais</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-light transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-light transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-light transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-light mt-8 pt-8 text-center">
+                <p>&copy; 2024 Colégio Estadual Duque de Caxias Cívico-Militar. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Font size management
+        const fontSizes = {
+            "font-small": "font-small",
+            "font-medium": "font-medium", 
+            "font-large": "font-large",
+            "font-xlarge": "font-xlarge"
+        };
+
+        // Initialize with medium font
+        document.body.classList.add("font-medium");
+
+        // Set up font size buttons
+        Object.keys(fontSizes).forEach(fontId => {
+            document.getElementById(fontId).addEventListener("click", () => {
+                // Remove all font classes
+                Object.values(fontSizes).forEach(fontClass => {
+                    document.body.classList.remove(fontClass);
+                });
+                
+                // Add selected font class
+                document.body.classList.add(fontSizes[fontId]);
+                
+                // Update button states
+                document.querySelectorAll("#font-small, #font-medium, #font-large, #font-xlarge").forEach(btn => {
+                    btn.classList.remove("accessibility-active");
+                });
+                document.getElementById(fontId).classList.add("accessibility-active");
+            });
+        });
+
+        // Login modal functionality
+        const loginModal = document.getElementById("login-modal");
+        const loginBtn = document.getElementById("login-btn");
+        const closeLogin = document.getElementById("close-login");
+        const loginForm = document.getElementById("login-form");
+        const startEnrollment = document.getElementById("start-enrollment");
+        const welcomeSection = document.getElementById("welcome-section");
+        const enrollmentSection = document.getElementById("enrollment-section");
+
+        loginBtn.addEventListener("click", () => {
+            loginModal.classList.remove("hidden");
+        });
+
+        closeLogin.addEventListener("click", () => {
+            loginModal.classList.add("hidden");
+        });
+
+        loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            // Simulate login success
+            loginModal.classList.add("hidden");
+            welcomeSection.classList.add("hidden");
+            enrollmentSection.classList.remove("hidden");
+        });
+
+        startEnrollment.addEventListener("click", () => {
+            loginModal.classList.remove("hidden");
+        });
+
+        // File upload preview functionality
+        const fileInputs = {
+            "school-history": "school-history-preview",
+            "id-documents": "id-documents-preview", 
+            "residence-proof": "residence-proof-preview"
+        };
+
+        Object.keys(fileInputs).forEach(inputId => {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(fileInputs[inputId]);
+            
+            input.addEventListener("change", (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preview.querySelector("img").src = e.target.result;
+                        preview.classList.remove("hidden");
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        // Enrollment form validation
+        const enrollmentForm = document.getElementById("enrollment-form");
+        const submitBtn = document.getElementById("submit-enrollment");
+
+        function validateForm() {
+            const requiredFiles = ["school-history", "id-documents", "residence-proof"];
+            const allFilesUploaded = requiredFiles.every(fileId => {
+                return document.getElementById(fileId).files.length > 0;
+            });
+            
+            submitBtn.disabled = !allFilesUploaded;
+        }
+
+        // Check file uploads on change
+        Object.keys(fileInputs).forEach(inputId => {
+            document.getElementById(inputId).addEventListener("change", validateForm);
+        });
+
+        enrollmentForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            // Check if all required files are uploaded
+            const requiredFiles = ["school-history", "id-documents", "residence-proof"];
+            const missingFiles = requiredFiles.filter(fileId => {
+                return document.getElementById(fileId).files.length === 0;
+            });
+            
+            if (missingFiles.length > 0) {
+                alert("Por favor, anexe todos os documentos necessários antes de finalizar a matrícula.");
+                return;
+            }
+            
+            // Simulate successful enrollment
+            alert("Matrícula realizada com sucesso! Em breve entraremos em contato para confirmar os próximos passos.");
+            
+            // Reset form
+            enrollmentForm.reset();
+            Object.values(fileInputs).forEach(previewId => {
+                document.getElementById(previewId).classList.add("hidden");
+            });
+            
+            // Show welcome section again
+            enrollmentSection.classList.add("hidden");
+            welcomeSection.classList.remove("hidden");
+        });
+
+        // Initialize form validation
+        validateForm();
+    </script>
+</body>
+</html>
